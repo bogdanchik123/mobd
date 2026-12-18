@@ -1,0 +1,15 @@
+erDiagram
+    USERS ||--o| SELLERS : owns
+    USERS ||--o| CARTS : owns
+    USERS ||--o{ ORDERS : places
+    USERS ||--o{ ADDRESSES : has
+    SELLERS ||--o{ PRODUCTS : lists
+    CATEGORIES ||--o{ PRODUCTS : classifies
+    CATEGORIES o|--o{ CATEGORIES : parent_of
+    CARTS ||--o{ CART_ITEMS : contains
+    PRODUCTS ||--o{ CART_ITEMS : added_to
+    ORDERS ||--|{ ORDER_ITEMS : contains
+    PRODUCTS ||--o{ ORDER_ITEMS : purchased
+    ORDERS ||--o| PAYMENTS : paid_by
+    ORDERS ||--o| DELIVERIES : shipped
+    ADDRESSES ||--o{ DELIVERIES : destination
