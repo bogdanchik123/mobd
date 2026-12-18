@@ -1,15 +1,16 @@
 -- Итоговый проект МОБД. Выполнять после lab01, lab02, lab05, lab06.
 BEGIN;
 
--- Индексы для основных сценариев чтения и аналитики.
+-- Дополнительный индекс для типового операционного сценария:
+-- выбор заказов заданного статуса в хронологическом порядке.
 CREATE INDEX IF NOT EXISTS idx_lab7_orders_status_created
     ON orders(status, created_at DESC);
-CREATE INDEX IF NOT EXISTS idx_lab7_order_items_order_product
-    ON order_items(order_id, product_id);
-CREATE INDEX IF NOT EXISTS idx_lab7_products_attributes_gin
-    ON products USING GIN(attributes);
-CREATE INDEX IF NOT EXISTS idx_lab7_products_category_price
-    ON products(category_id, price DESC) WHERE is_active;
+
+-- Индексы каталога, JSONB и позиций уже созданы в лабораторных №1 и №6:
+-- idx_products_category, idx_products_seller,
+-- idx_lab6_products_category_price, idx_lab6_products_attributes_gin,
+-- а также первичный ключ order_items(order_id, product_id).
+-- Не дублируем их: повторные одинаковые индексы лишь увеличивают стоимость записи.
 
 -- Каталог с данными о категории и магазине.
 CREATE OR REPLACE VIEW v_product_catalog AS

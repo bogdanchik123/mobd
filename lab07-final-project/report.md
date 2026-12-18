@@ -14,7 +14,7 @@
 - остаток хранится в `products.stock_quantity`, отдельной таблицы `stock` нет;
 - таблица отзывов `reviews` не входит в эту версию схемы;
 - характеристики товара добавляются как `products.attributes JSONB` в лабораторной №6;
-- таблицы аудита `product_price_audit` создаётся серверным скриптом лабораторной №5.
+- таблица аудита `product_price_audit` создаётся серверным скриптом лабораторной №5.
 
 ## 3. Наполнение данными
 
@@ -48,11 +48,12 @@
 
 JSONB `products.attributes` хранит разнородные характеристики товара: тип товара, цвет, гарантию, размер, число страниц или материал. Запросы используют операторы `->`, `->>`, `?` и `@>`.
 
-Добавлены индексы для истории заказов, позиций заказа, фильтрации каталога и поиска по JSONB:
-- B-tree `idx_lab7_orders_status_created`;
-- B-tree `idx_lab7_order_items_order_product`;
-- частичный B-tree `idx_lab7_products_category_price`;
-- GIN `idx_lab7_products_attributes_gin`.
+Проект повторно использует индексы, созданные на предыдущих этапах, не создавая дубликаты:
+- B-tree `idx_products_category`, `idx_products_seller`, `idx_orders_user_created`;
+- составной B-tree `idx_lab6_products_category_price`;
+- GIN `idx_lab6_products_attributes_gin`;
+- первичный ключ `order_items(order_id, product_id)`;
+- дополнительный B-tree `idx_lab7_orders_status_created` для фильтрации заказов по статусу и сортировки по времени.
 
 Скрипт `explain.sql` запускает `EXPLAIN (ANALYZE, BUFFERS, VERBOSE)` для четырёх типовых запросов. Индекс оправдан, если план и повторные измерения на реальной нагрузке показывают пользу, превышающую стоимость хранения и обновления индекса.
 
